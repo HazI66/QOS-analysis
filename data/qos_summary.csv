@@ -1,0 +1,4 @@
+scenario,throughput_mbps,throughput_mbps_sd,packet_loss_pct,packet_loss_pct_sd,delay_ms,delay_ms_sd,jitter_ms,jitter_ms_sd,tcp_retrans,thr_idx,thr_cat,loss_idx,loss_cat,delay_idx,delay_cat,jitter_idx,jitter_cat,tiphon_score
+Morning,7.572,5.411,12.811,6.599,208.607,9.221,126.885,12.683,245.0,4,Perfect,2,Medium,3,Good,1,Poor,2.5
+Afternoon,14.134,12.202,1.073,1.22,188.392,84.395,73.503,14.291,478.0,4,Perfect,3,Good,3,Good,3,Good,3.25
+Night,0.668,0.191,2.667,2.444,119.968,40.42,66.189,32.383,164.667,4,Perfect,3,Good,4,Perfect,3,Good,3.5

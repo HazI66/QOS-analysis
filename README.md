@@ -1,45 +1,41 @@
 # QoS Network Analysis (ETSI TIPHON)
 
-Wireshark (`tshark`) packet captures, TIPHON QoS calculation notebook, and Cisco Packet Tracer enterprise topology for Computer Networks coursework at Universitas Sriwijaya.
+Multi-run Wireshark packet captures, ETSI TIPHON QoS evaluation notebook, and verified Cisco Packet Tracer enterprise topology for Computer Networks coursework at Universitas Sriwijaya.
 
 Authors: Haziratul Qudsi, Bening Aulia
-ICMP target host: `unsri.ac.id` (`103.121.159.3`)
+Target host: `unsri.ac.id` (`103.121.159.3`)
 
 ## Repository Structure
 
 ```
 data/
-  TCP_session1_light.csv      TCP/TLS capture (Session 1 - Light Load)
-  TCP_session2_medium.csv     TCP/TLS capture (Session 2 - Medium Load)
-  TCP_session3_heavy.csv      TCP/TLS capture (Session 3 - Heavy Load)
-  icmp_session1_light.csv     50-ping ICMP capture to unsri.ac.id (Session 1)
-  icmp_session2_medium.csv    50-ping ICMP capture to unsri.ac.id (Session 2)
-  icmp_session3_heavy.csv     50-ping ICMP capture to unsri.ac.id (Session 3)
+  morning_run1..3_packets.csv    Wireshark packet captures (Morning, 3 runs, 1x DL)
+  afternoon_run1..3_packets.csv  Wireshark packet captures (Afternoon, 3 runs, 2x DL)
+  night_run1..3_packets.csv      Wireshark packet captures (Night, 3 runs, 4x DL)
+  icmp_rtt_all.csv               Per-packet ICMP RTT log (1,112 probes across 9 runs)
+  qos_runs.csv                   Per-run QoS metrics (9 runs)
+  qos_summary.csv                Aggregated scenario summary (mean, SD, TIPHON index)
 notebook/
-  qos_tiphon_analysis.ipynb   QoS metric calculation, TIPHON scoring, and plots
+  qos_tiphon_analysis.ipynb      QoS verification, TIPHON scoring, and charts
 topology/
-  uas_jarkom.pkt              Cisco Packet Tracer simulation (Multi-VLAN, LACP, OSPF, DiffServ QoS)
-  topology.png                Diagram exported directly from Packet Tracer
+  uas_jarkom.pkt                 Cisco Packet Tracer simulation (Multi-VLAN, LACP, OSPF, DiffServ QoS)
+  topology.png                   Diagram exported directly from Packet Tracer
 figures/
   tiphon_index_comparison.png
   delay_vs_packet_loss.png
 ```
 
-## Summary of Measured QoS
+## Summary of Measured QoS (Mean across 3 Runs per Scenario)
 
-Three live Wi-Fi capture sessions were recorded using `tshark` during active HTTPS file downloads paired with 50 consecutive ICMP echo requests (`ping -n 50 unsri.ac.id`) per session.
-
-| Metric | Session 1 (Light) | Session 2 (Medium) | Session 3 (Heavy) |
+| Metric | Morning (1x DL) | Afternoon (2x DL) | Night (4x DL) |
 | :--- | :---: | :---: | :---: |
-| Throughput (Mbps) | 7.25 | 5.95 | 7.35 |
-| Throughput (Kbps) | 7,246.77 | 5,949.98 | 7,345.15 |
-| Packet Loss (%) | 0.00% | 6.00% | 2.00% |
-| Avg Output Delay (ms) | 170.70 | 128.33 | 138.47 |
-| Min Output Delay (ms) | 52.27 | 57.48 | 47.88 |
-| Max Output Delay (ms) | 435.15 | 376.76 | 456.50 |
-| Jitter (ms) | 64.13 | 60.73 | 56.87 |
-| TCP Retransmissions | 436 | 35 | 1,108 |
-| TIPHON Index (0-4) | 3.50 (Good) | 3.25 (Good) | 3.50 (Good) |
+| Throughput (Mbps) | 7.57 (+/- 5.41) | 14.13 (+/- 12.20) | 0.67 (+/- 0.19) |
+| Packet Loss (%) | 12.81% (+/- 6.60) | 1.07% (+/- 1.22) | 2.67% (+/- 2.44) |
+| Avg Output Delay (ms) | 208.61 (+/- 9.22) | 188.39 (+/- 84.40) | 119.97 (+/- 40.42) |
+| Min - Max Delay (ms) | 43.82 - 606.75 | 45.90 - 1,702.22 | 43.93 - 574.90 |
+| Jitter (ms) | 126.89 (+/- 12.68) | 73.50 (+/- 14.29) | 66.19 (+/- 32.38) |
+| Mean TCP Retrans / Run | 245.0 | 478.0 | 164.7 |
+| TIPHON Index (0-4) | 2.50 (Medium) | 3.25 (Good) | 3.50 (Good) |
 
 ## TIPHON Scoring Rubric
 
